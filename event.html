@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Moments Event Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat', sans-serif;
+}
+
+body{
+    background:#f8f9fc;
+    color:#333;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552') no-repeat center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+}
+
+/* SECTION STYLE */
+section{
+    padding:70px 10%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:30px;
+}
+
+/* ABOUT */
+.about{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:40px;
+}
+
+.about img{
+    width:450px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.about-text{
+    flex:1;
+}
+
+/* VIDEO */
+video{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:18px;
+    text-align:center;
+}
+
+th{
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+/* BOOKING FORM */
+.form-container{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button.submit-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button.submit-btn:hover{
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero h1{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Royal Moments Event Management</h1>
+        <p>Creating Unforgettable Experiences</p>
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+            Book Now
+        </button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30" alt="Event Decoration">
+        <div class="about-text">
+            <h2>About Us</h2>
+            <p>We organize weddings, corporate events, birthday parties and luxury celebrations with elegant designs and professional planning.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO -->
+<section>
+    <h2>Event Highlights</h2>
+    <video controls>
+        <source src="event-video.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</section>
+
+<!-- SERVICES TABLE -->
+<section>
+    <h2>Our Packages</h2>
+    <table>
+        <tr>
+            <th>Event Type</th>
+            <th>Features</th>
+            <th>Price</th>
+        </tr>
+        <tr>
+            <td>Wedding</td>
+            <td>Decoration, Catering, Photography</td>
+            <td>₹3,00,000</td>
+        </tr>
+        <tr>
+            <td>Corporate Event</td>
+            <td>Stage Setup, Sound System, Lighting</td>
+            <td>₹2,00,000</td>
+        </tr>
+        <tr>
+            <td>Birthday Party</td>
+            <td>Theme Decor, DJ, Cake</td>
+            <td>₹75,000</td>
+        </tr>
+    </table>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+    <h2>Book Your Event</h2>
+    <div class="form-container">
+        <form>
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <select required>
+                <option value="">Select Event Type</option>
+                <option>Wedding</option>
+                <option>Corporate Event</option>
+                <option>Birthday Party</option>
+            </select>
+            <input type="date" required>
+            <textarea rows="4" placeholder="Additional Requirements"></textarea>
+            <button type="submit" class="submit-btn">Submit Booking</button>
+        </form>
+    </div>
+</section>
+
+<!-- REFERENCE -->
+<section>
+    <h2>Reference</h2>
+    <p style="text-align:center;">
+        Learn more about professional event planning at 
+        <a href="https://www.eventbrite.com/blog/event-planning-guide-ds00/" target="_blank">
+            Eventbrite Event Planning Guide
+        </a>
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Royal Moments Event Management | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
